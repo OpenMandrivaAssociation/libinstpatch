@@ -1,14 +1,15 @@
 %define lib_major 0
 %define lib_api 1.1
-%define lib_name        %mklibname instpatch %{lib_api} %{lib_major}
+%define lib_name        %mklibname instpatch
+%define oldlib_name     %mklibname instpatch 1.1 0
 %define lib_name_devel  %mklibname instpatch -d
 
 Name:           libinstpatch
 Summary:        Library for processing Music Instrument patch files
-Version:        1.1.7
+Version:        1.1.8
 Release:        1
 URL:            https://swami.sourceforge.net
-Source0:        http://prdownloads.sourceforge.net/swami/%{name}-%{version}.tar.gz
+Source0:        https://github.com/swami/libinstpatch/archive/v%{version}/%{name}-%{version}.tar.gz
 License:        LGPL
 Group:          System/Libraries
 
@@ -19,6 +20,7 @@ BuildRequires:  sndfile-devel
 BuildRequires:  audiofile-devel
 BuildRequires:  gtk-doc
 BuildRequires:	cmake
+BuildRequires:	make
 #Requires:       python
 
 BuildRoot:      %_tmppath/%{name}-root
@@ -38,6 +40,7 @@ Group:          System/Libraries
 ##Requires:       python
 #Requires:       instpatch = %{version}
 Provides:       %{name} = %{version}-%{release}
+%rename %{oldlib_name}
 
 %description -n %{lib_name}
 Library for processing digital sample based MIDI instrument "patch" files.
@@ -71,7 +74,7 @@ Header files needed to build applications against libinstpatch.
 
 #-----------------------------------
 %prep
-%setup -q -n %{name}-%{version}
+%autosetup -n %{name}-%{version} -p1
 
 %build
 %cmake
